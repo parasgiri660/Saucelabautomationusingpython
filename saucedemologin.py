@@ -7,20 +7,31 @@ from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+# driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
+driver = webdriver.Chrome()
 driver.implicitly_wait(10)
 driver.get("https://sauce-demo.myshopify.com/account/login")
-#
-# wait = WebDriverWait(driver, 10)
-# username=wait.until(EC.visibility_of_element_located((By.ID, "user-name")))
-# username.send_keys("standard_user")
-#
-# wait = WebDriverWait(driver, 10)
-# password=wait.until(EC.visibility_of_element_located((By.ID,"password")))
-# password.send_keys("secret_sauce")
-#
-# wait = WebDriverWait(driver, 5)
-# login= wait.until(EC.visibility_of_element_located((By.ID,"login-button"))).click()
 
-time.sleep(5)
+wait = WebDriverWait(driver, 10)
+Login =wait.until(EC.visibility_of_element_located((By.XPATH, "//div[@class='seven columns offset-by-one desktop']//a[@id='customer_login_link']"))).click()
+
+
+wait = WebDriverWait(driver, 10)
+Email=wait.until(EC.visibility_of_element_located((By.XPATH,"//input[@id='customer_email']")))
+Email.send_keys("parasgiri660@gmail.com")
+
+wait= WebDriverWait(driver,10)
+Password=wait.until(EC.visibility_of_element_located((By.XPATH,"//input[@id='customer_password']")))
+Password.send_keys("Giribhai@123")
+
+wait = WebDriverWait(driver, 10)
+Signin= wait.until(EC.element_to_be_clickable((By.XPATH,"//input[@value='Sign In']")))
+Signin.click()
+time.sleep(10)
+
+
+# wait=WebDriverWait(driver,10)
+# Error=wait.until( EC.visibility_of_element_located((By.XPATH, "//li[normalize-space()='Incorrect email or password.']"))
+# )
+
 driver.quit()
